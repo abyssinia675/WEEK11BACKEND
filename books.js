@@ -38,6 +38,19 @@ app.get("/books/:id", async (req, res) => {
     }
 });
 
+app.get("/books/search", async (req, res) => {
+    try{
+        const books = await readBooks()
+        const searchTitle = req.query.title
+
+        const results = books.filter(book => book.title.toLowercase().includes(searchTitle.toLowerCase()))
+
+        res.json(results)
+    }catch(err){
+        res.status(500).json({ message: "Error find search term in book titles" });
+    }
+})
+
 app.post("/books", async (req, res) => {
     try {
         const { title, author, isRead } = req.body;
@@ -84,6 +97,25 @@ app.put("/books/:id", async (req, res) => {
         res.status(500).json({ message: "Error updating book" });
     }
 });
+
+app.delete("/books/:id", async (req, res) => {
+    try {
+        const id = parseInt(req.params.id);
+        const books = await readBooks()
+
+        // 3
+        // newBooks = filter where book id != 3
+        // writeBooks(newBooks)
+        const newBooks = books.filter((book) => book.id !== id)
+        await writeBooks(newBooks);
+
+        res.status(200).json({message: "Book delete successfully"})
+
+    } catch (err){
+        res.status(500).json({ message: "Error deleting book" });
+    }
+
+})
 
 app.listen(5000, () => {
     console.log("server is running on port 5000");
