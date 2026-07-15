@@ -3,18 +3,27 @@
     "id": 1,
     "title": "The Pragmatic Programmer",
     "author": "David Thomas",
-    "isRead": false
+    "isRead": false,
+    "genre": "Programming",
+    "available": true,
+    "publishedYear": 1999
   },
   {
     "id": 2,
     "title": "Clean Code",
     "author": "Robert Martin",
-    "isRead": true
+    "isRead": true,
+    "genre": "Programming",
+    "available": false,
+    "publishedYear": 2008
   },
   {
     "id": 3,
     "title": "You Don't Know JS",
     "author": "Kyle Simpson",
-    "isRead": false
+    "isRead": false,
+    "genre": "Programming",
+    "available": true,
+    "publishedYear": 2015
   }
 ]
